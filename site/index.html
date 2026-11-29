@@ -24,7 +24,7 @@
 body{background:#0F1B2D;color:#F4F1EA;font-family:'Space Grotesk',system-ui,sans-serif;min-height:100vh;}
 .grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(242,163,58,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(242,163,58,0.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
 .glow{position:fixed;top:-150px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(242,163,58,0.04) 0%,transparent 70%);pointer-events:none;z-index:0;}
-.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:20px 20px 80px;}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:20px 20px 32px;}
 /* ── HERO BANNER ── */
 .hero{position:relative;width:100%;height:240px;border-radius:16px;overflow:hidden;margin-bottom:28px;background:linear-gradient(135deg,#0B1524 0%,#12233A 50%,#0B1524 100%);border:1px solid rgba(242,163,58,0.2);}
 .hero-svg{position:absolute;inset:0;width:100%;height:100%;}
@@ -54,9 +54,6 @@ body{background:#0F1B2D;color:#F4F1EA;font-family:'Space Grotesk',system-ui,sans
 .footer-logo{font-size:15px;font-weight:800;color:#F4F1EA;letter-spacing:0.01em;}
 .footer-logo span{color:#F2A33A;}
 .footer-desc{font-size:12px;color:#A9B4C4;margin-top:5px;max-width:300px;line-height:1.6;}
-.footer-links{display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
-.footer-link{font-size:12px;color:#A9B4C4;text-decoration:none;transition:color 0.2s;}
-.footer-link:hover{color:#F2A33A;}
 .report-text strong,.report-bullet strong,.report-numbered strong{color:#F4F1EA;font-weight:700;}
 .footer-credit{margin-top:18px;font-size:12px;color:#A9B4C4;line-height:1.6;max-width:640px;}
 .footer-credit a{color:#A9B4C4;text-decoration:underline;text-underline-offset:2px;}
@@ -217,6 +214,30 @@ h2[tabindex="-1"]:focus{outline:none;}
   .scale-range{font-size:9px;}
 }
 </style>
+<!-- Header and footer styles, copied from rk-site/scripts/build-pages.js: keep in step -->
+<style>
+html{scrollbar-gutter:stable}
+.sh-head,.sh-foot{display:block;margin:0;padding:0;font-size:16px;line-height:1.2;color:#C9D2DE;background:#0F1B2D;font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.sh-head{border-bottom:1px solid #2A3C57}
+.sh-foot{border-top:1px solid #2A3C57;margin-top:48px;width:100%}
+.sh-in{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;box-sizing:border-box}
+.sh-mark{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;font-size:18px;letter-spacing:2px;color:#F2A33A!important;padding:12px 0;text-decoration:none}
+.sh-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;font-size:16px;line-height:1.2}
+.sh-nav a{color:#C9D2DE;padding:12px 0;text-decoration:none}
+.sh-nav a:hover{color:#F2A33A}
+.sh-nav a[aria-current="page"]{color:#F4F1EA;font-weight:600}
+.sh-nav a.sh-pill{color:#F4F1EA;border:1px solid #2F4769;border-radius:999px;padding:9px 16px;font-weight:500}
+.sh-nav a.sh-pill:hover{border-color:#F2A33A;color:#F2A33A}
+.sh-head a:focus-visible,.sh-foot a:focus-visible{outline:3px solid #F2A33A;outline-offset:4px;border-radius:6px}
+.sh-foot .sh-in{padding:28px 24px 40px;font-size:14px;color:#A9B4C4}
+.sh-foot .sh-links{display:flex;flex-wrap:wrap;gap:20px}
+.sh-foot .sh-links a{color:#F2A33A;text-decoration:none}
+.sh-foot .sh-links a:hover{text-decoration:underline}
+.sh-mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+@media print{.sh-head,.sh-foot{display:none!important}}
+.sh-head,.sh-foot{position:relative;z-index:1}
+.sh-foot{margin-top:0}
+</style>
 </head>
 <body>
 <!-- Splash screen -->
@@ -228,6 +249,19 @@ h2[tabindex="-1"]:focus{outline:none;}
 
 <div class="grid-bg"></div>
 <div class="glow"></div>
+
+<div class="sh-head" role="banner">
+<div class="sh-in">
+<a class="sh-mark" href="https://radhakrishnakamaraju.com/" aria-label="RK, home">RK</a>
+<div class="sh-nav" role="navigation" aria-label="Main">
+<a href="https://radhakrishnakamaraju.com/projects/">Projects</a>
+<a href="https://radhakrishnakamaraju.com/upskill/">Learn about AI</a>
+<a href="https://radhakrishnakamaraju.com/#notes">Notes</a>
+<a href="https://radhakrishnakamaraju.com/about/">About</a>
+<a class="sh-pill" href="https://radhakrishnakamaraju.com/#ask">Ask this site</a>
+</div>
+</div>
+</div>
 
 <!-- Factory hero banner -->
 <div style="position:relative;z-index:1;max-width:760px;margin:28px auto 0;padding:0 20px;">
@@ -347,11 +381,6 @@ h2[tabindex="-1"]:focus{outline:none;}
         <div class="footer-logo">Industrial <span>AI</span> Index</div>
         <div class="footer-desc">Built by Radhakrishna Kamaraju. Your answers are sent to Anthropic's Claude API to write your report. This site does not store them; unfinished answers are kept in your browser tab until you close it.</div>
       </div>
-      <div class="footer-links">
-        <a href="https://radhakrishnakamaraju.com" class="footer-link">radhakrishnakamaraju.com</a>
-        <a href="https://www.linkedin.com/in/radhakrishna-kamaraju/" rel="noopener" class="footer-link">LinkedIn</a>
-        <a href="https://github.com/radhakrishna-kamaraju" rel="noopener" class="footer-link">GitHub</a>
-      </div>
     </div>
     <div class="footer-credit">The four areas of this assessment (product lifecycle, factory, workforce, supply chain) are inspired by Microsoft's e-book <a href="https://info.microsoft.com/ww-landing-the-industrial-frontier.html?lcid=en-us" rel="noopener" target="_blank">The Industrial Frontier: Four ways manufacturers can modernize across the value chain</a>. The questions, scoring and reports are my own. This is an independent project, not affiliated with or endorsed by Microsoft.</div>
     <div class="footer-bottom">
@@ -360,6 +389,19 @@ h2[tabindex="-1"]:focus{outline:none;}
     </div>
   </div>
 </main>
+
+<div class="sh-foot" role="contentinfo">
+<div class="sh-in">
+<span>Radhakrishna Kamaraju &middot; <span class="sh-mono">buildwithRKAI</span></span>
+<div class="sh-links" role="navigation" aria-label="Elsewhere">
+<a href="https://www.linkedin.com/in/radhakrishna-kamaraju/" rel="me noopener">LinkedIn</a>
+<a href="https://github.com/radhakrishna-kamaraju" rel="me noopener">GitHub</a>
+<a href="https://x.com/buildwithrkai" rel="me noopener">X</a>
+<a href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7528134916136607746" rel="noopener">Newsletter</a>
+<a href="mailto:hello@radhakrishnakamaraju.com">Email</a>
+</div>
+</div>
+</div>
 
 <script src="questions.js"></script>
 <script>
